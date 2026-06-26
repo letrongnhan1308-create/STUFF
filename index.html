@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Meme Soundboard 🎵</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: white;
+      padding: 40px 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      margin-bottom: 10px;
+    }
+    header p {
+      color: #b0bec5;
+    }
+    .soundboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 30px;
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+    }
+    .sound-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .sound-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .push-button {
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      outline-offset: 4px;
+      width: 100px;
+      height: 100px;
+      transition: filter 250ms;
+    }
+    .button-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      font-size: 2rem;
+      color: white;
+      transform: translateY(-8px);
+      transition: transform 34ms;
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    }
+    .push-button:hover { filter: brightness(110%); }
+    .push-button:active .button-top { transform: translateY(-2px); }
+
+    .btn-red { background: hsl(340, 100%, 30%); }
+    .btn-red .button-top { background: hsl(345, 100%, 45%); }
+    .btn-purple { background: hsl(270, 100%, 25%); }
+    .btn-purple .button-top { background: hsl(275, 100%, 43%); }
+    .btn-yellow { background: hsl(40, 100%, 35%); }
+    .btn-yellow .button-top { background: hsl(45, 100%, 48%); }
+    .btn-green { background: hsl(130, 70%, 25%); }
+    .btn-green .button-top { background: hsl(135, 70%, 40%); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Meme Soundboard 🎧</h1>
+    <p>Click the buttons below to spam offline meme audio clips</p>
+  </header>
+
+  <div class="soundboard-grid">
+    <!-- Button 1: Freddy Fazbear -->
+    <div class="sound-item">
+      <button class="push-button btn-red" onclick="playSound('audio-freddy')">
+        <span class="button-top">🐻</span>
+      </button>
+      <span class="sound-name">Freddy Fazbear</span>
+      <audio id="audio-freddy" src="freddy.mp3"></audio>
+    </div>
+
+    <!-- Button 2: I Got This FAHHHHHH -->
+    <div class="sound-item">
+      <button class="push-button btn-purple" onclick="playSound('audio-fahhhhhh')">
+        <span class="button-top">🗣️</span>
+      </button>
+      <span class="sound-name">I Got This FAHHHHHH</span>
+      <audio id="audio-fahhhhhh" src="fahhhhhhh.mp3"></audio>
+    </div>
+
+    <!-- Button 3: GigaChad Theme -->
+    <div class="sound-item">
+      <button class="push-button btn-yellow" onclick="playSound('audio-chad')">
+        <span class="button-top">🗿</span>
+      </button>
+      <span class="sound-name">GigaChad</span>
+      <audio id="audio-chad" src="gigachad-theme-music.mp3"></audio>
+    </div>
+
+    <!-- Button 4: Oi Oi Oi! -->
+    <div class="sound-item">
+      <button class="push-button btn-green" onclick="playSound('audio-oioioi')">
+        <span class="button-top">🐹</span>
+      </button>
+      <span class="sound-name">Oi Oi Oi!</span>
+      <audio id="audio-oioioi" src="oi-oi-oe-oi-a-eye-eye.mp3"></audio>
+    </div>
+  </div>
+
+  <script>
+    function playSound(audioId) {
+      const audio = document.getElementById(audioId);
+      if (audio) {
+        audio.currentTime = 0;
+        audio.play().catch(error => {
+          console.error("Playback error:", error);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
